@@ -1,0 +1,1 @@
+import{a,i,r,t}from"./index-r1KXVgBA.js";var n={},e={class:`about`},o=t(n,[[`render`,function(t,n){return a(),i(`div`,e,[...n[0]||=[r(`h1`,null,`關於我們`,-1)]])}]]);export{o as default};
