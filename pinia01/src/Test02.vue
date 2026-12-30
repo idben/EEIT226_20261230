@@ -36,7 +36,7 @@ onMounted(() => {
                 {{ item.title }}
             </li>
         </ul>
-        <div class="big">
+        <div v-if="selectedProduct" class="big">
             <img :src="selectedProduct.images[0]" alt="">
             <h2>{{ selectedProduct.title }}</h2>
             <h3>${{ selectedProduct.price }}</h3>

@@ -10,8 +10,6 @@ const products = ref([])
 const fetchProducts = async () => {
     const res = await axios.get('https://dummyjson.com/products')
     products.value = res.data
-    console.log(products.value);
-    
 }
 
 // 元件掛載後呼叫 API
