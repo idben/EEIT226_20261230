@@ -1,15 +1,19 @@
 <script setup>
+import { useCartStore } from '@/stores/cart';
+
 defineProps({
   msg: {
     type: String,
     required: true,
   },
 })
+
+const cartStore = useCartStore()
 </script>
 
 <template>
   <div class="greetings">
-    <h1 class="green">{{ msg }}</h1>
+    <h1 class="green">{{ msg }} <span class="damn">{{ cartStore.totalItems }}</span></h1>
     <h3>
       You’ve successfully created a project with
       <a href="https://vite.dev/" target="_blank" rel="noopener">Vite</a> +
@@ -33,6 +37,15 @@ h3 {
 .greetings h1,
 .greetings h3 {
   text-align: center;
+}
+
+.damn{
+  font-size: 12px;
+  background-color: #f50303;
+  color: #ffffff;
+  padding-left: 6px;
+  padding-right: 6px;
+  border-radius: 9999px;
 }
 
 @media (min-width: 1024px) {
