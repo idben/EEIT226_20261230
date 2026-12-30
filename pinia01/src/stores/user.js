@@ -1,22 +1,26 @@
 import { defineStore } from "pinia";
-import { ref } from "vue";
+import { computed, ref } from "vue";
 
 
 
 export const useUserStore = defineStore('user', () => {
-    const isLogIn = ref(false)
-    const user = ref(null)
+
+    const storeKey = 'vue05Test04User'
+    const savedUser = localStorage.getItem(storeKey)
+    const user = ref(savedUser ? JSON.parse(savedUser) : null)
+    const isLogIn = computed(() => user.value)
+    
 
     function login(userData){
         if(userData){
-            isLogIn.value = true
             user.value = userData
+            localStorage.setItem(storeKey, JSON.stringify(userData))
         }
     }
 
     function logout(){
-        isLogIn.value = false
         user.value = null
+        localStorage.removeItem(storeKey)
     }
 
     return {isLogIn, user, login, logout}

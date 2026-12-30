@@ -1,5 +1,5 @@
 import { defineStore } from "pinia";
-import { computed, ref } from "vue";
+import { computed, ref, watch } from "vue";
 import { useUserStore } from "./user";
 
 
@@ -23,7 +23,10 @@ export const useCartStore2 = defineStore('cart2', () => {
         }
     ]
 
-    const items = ref(fakeData)
+    const storeKey = 'vue05Test04Cart'
+    const savedCart = localStorage.getItem(storeKey)
+
+    const items = ref(savedCart ? JSON.parse(savedCart): [])
 
     const totalItems = computed(() => {
         return items.value.reduce((sum, item) => {
@@ -68,6 +71,10 @@ export const useCartStore2 = defineStore('cart2', () => {
     function clearCart(){
         items.value = []
     }
+
+    watch(items, (newItems) => {
+        localStorage.setItem(storeKey, JSON.stringify(newItems))
+    }, {deep: true})
 
     return {
         items, totalItems, totalMoney, isEmpty, discount,
