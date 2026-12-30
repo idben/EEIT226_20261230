@@ -14,6 +14,7 @@ import HelloWorld from './components/HelloWorld.vue'
         <RouterLink to="/">Home</RouterLink>
         <RouterLink to="/about">About</RouterLink>
         <RouterLink to="/test01">test01</RouterLink>
+        <RouterLink to="/test02">test02</RouterLink>
       </nav>
     </div>
   </header>
