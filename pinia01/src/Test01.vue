@@ -34,4 +34,10 @@ onMounted(() => {
     </div>
 </template>
 
-<style scoped></style>
+<style scoped>
+img{
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+}
+</style>
