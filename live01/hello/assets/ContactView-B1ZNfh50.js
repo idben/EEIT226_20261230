@@ -1,0 +1,1 @@
+import{a,i,n,r,t}from"./index-BvCnnqtd.js";var e=t({},[[`render`,function(t,e){return a(),i(n,null,[e[0]||=r(`h1`,null,`聯絡我們`,-1),e[1]||=r(`p`,null,`這是聯絡我們的頁面`,-1)],64)}]]);export{e as default};
